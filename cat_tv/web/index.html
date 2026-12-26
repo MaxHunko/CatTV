@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cat Field Lab · Видеостудия</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 42 42" aria-hidden="true">
+        <path d="M3 21c9-14 27-14 36 0-9 14-27 14-36 0Z" fill="none" stroke="currentColor" stroke-width="1.65"/>
+        <path d="M21 9.5c8 4.5 8 18.5 0 23-8-4.5-8-18.5 0-23Z" fill="currentColor"/>
+      </svg>
+      <div><span class="wordmark">CAT FIELD LAB</span><span class="subbrand">CatTVOnTheWall · Видеостудия</span></div>
+    </div>
+    <div class="local"><span class="dot"></span> Локальный проект</div>
+  </header>
+  <main class="layout">
+    <aside class="settings">
+      <div class="settings-top">
+        <h1>Новый ролик</h1>
+        <button class="small-button" id="reset" type="button" title="Восстановить параметры по умолчанию">Сбросить</button>
+      </div>
+      <form id="settings-form">
+        <div class="form-scroll">
+        <fieldset>
+          <legend>Сцена</legend>
+          <label for="scene">Окружение</label>
+          <div class="scene-option">
+            <img id="scene-thumb" alt="" hidden>
+            <select id="scene" name="scene_id" required><option value="">Загрузка…</option></select>
+          </div>
+          <div class="control-title"><label id="prey-label">Добыча</label><output id="prey-selected">0</output></div>
+          <div class="prey-list" id="prey-list" role="group" aria-labelledby="prey-label"><span class="muted">Загрузка…</span></div>
+          <label id="count-label" title="Максимальное число добычи на экране">Целей одновременно (до)</label>
+          <div class="count-picker" id="count-picker" role="radiogroup" aria-labelledby="count-label">
+            <label><input type="radio" name="prey_count" value="1"><span>1</span></label>
+            <label><input type="radio" name="prey_count" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="prey_count" value="3"><span>3</span></label>
+            <label><input type="radio" name="prey_count" value="4"><span>4</span></label>
+            <label><input type="radio" name="prey_count" value="5"><span>5</span></label>
+          </div>
+          <div class="mode-row">
+            <label for="prey-mode">Режим видов</label>
+            <select id="prey-mode" aria-label="Режим смены видов"><option value="mixed" selected>Микс</option><option value="sequential">По очереди</option></select>
+          </div>
+          <div id="interval-row" class="mode-row" hidden>
+            <label for="species-interval" title="Через сколько минут меняется активный вид">Смена каждые, мин.</label>
+            <input id="species-interval" type="number" min="1" max="15" step="0.5" value="3" aria-label="Интервал смены вида, минуты">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Движение</legend>
+          <div class="double-row behavior-row">
+            <div><label for="activity">Активность</label><select id="activity" name="activity"><option value="calm">Спокойная</option><option value="balanced" selected>Средняя</option><option value="lively">Активная</option></select></div>
+            <div><label for="contrast">Контраст</label><select id="contrast" name="contrast"><option value="natural">Обычный</option><option value="high">Усиленный</option></select></div>
+          </div>
+          <div class="motion-row"><label for="size">Размер добычи</label><input type="range" id="size" min="3.5" max="35" value="16" step="0.5"><output id="size-val" for="size">16%</output></div>
+          <div class="motion-row"><label for="speed">Скорость</label><input type="range" id="speed" min="0.25" max="3" value="1" step="0.05"><output id="speed-val" for="speed">1×</output></div>
+          <div class="motion-row"><label for="density">Частота появления</label><input type="range" id="density" min="0.25" max="3" value="1" step="0.05"><output id="density-val" for="density">1×</output></div>
+          <label for="seed">Seed сценария</label>
+          <div class="seed-row">
+            <input type="number" id="seed" value="42817" min="0" max="9007199254740991" step="1" required>
+            <button id="random-seed" class="icon-button" type="button" title="Новый случайный сценарий" aria-label="Новый случайный сценарий">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <small class="seed-help" title="Одинаковые настройки и seed дают одинаковый сценарий.">Seed фиксирует сценарий.</small>
+        </fieldset>
+        <fieldset>
+          <legend>Экспорт</legend>
+          <div class="export-row">
+            <div><label for="duration">Длительность</label><div class="duration-row">
+              <input id="duration" type="number" min="0.1" step="any" value="20" required>
+              <select id="unit" aria-label="Единицы длительности"><option value="1">сек.</option><option value="60" selected>мин.</option><option value="3600">ч.</option></select>
+            </div></div>
+            <div><label for="resolution">Качество</label><select id="resolution"><option value="1280x720" selected>720p</option><option value="1920x1080">1080p</option></select></div>
+            <div><label for="fps">FPS</label><select id="fps"><option value="30">30</option><option value="60" selected>60</option></select></div>
+          </div>
+          <div class="pause-row">
+            <div><label for="intro" title="Время чистого фона перед первым появлением добычи">Пауза в начале, с</label><input id="intro" type="number" min="0" max="30" step="0.5" value="1" required></div>
+            <div><label for="outro" title="Время чистого фона после ухода последней добычи">Пауза в конце, с</label><input id="outro" type="number" min="0" max="30" step="0.5" value="7" required></div>
+          </div>
+          <small id="format-note">MP4 · H.264 · 16:9 · AAC</small>
+          <div class="compute-controls">
+            <label for="compute-backend">Ускорение видео</label>
+            <select id="compute-backend"><option value="auto" selected>Авто · GPU, если доступен</option><option value="gpu">GPU · только NVIDIA</option><option value="cpu">CPU · только процессор</option></select>
+            <small id="compute-help">Авто использует доступное ускорение. Кадры и кодирование могут выполняться разными устройствами.</small>
+          </div>
+          <div class="sound-controls">
+            <label class="toggle-row" for="sound" title="Настоящие записи животных. Начинайте с небольшой громкости."><span>Звуки животных</span><input type="checkbox" id="sound" role="switch" checked><span class="switch" aria-hidden="true"></span></label>
+            <div id="sound-volume-row">
+              <div class="motion-row volume-row"><label for="volume">Громкость</label><input type="range" id="volume" min="0" max="100" step="5" value="30"><output id="volume-val" for="volume">30%</output></div>
+              <small>Настоящие записи животных. Начинайте с небольшой громкости.</small>
+            </div>
+          </div>
+        </fieldset>
+        </div>
+        <div class="actions">
+          <button type="button" id="preview" class="secondary wide">Превью · 20 секунд</button>
+          <button type="submit" id="render" class="primary wide">Создать видео</button>
+          <button type="button" id="cancel" class="stop wide" hidden>Остановить генерацию</button>
+        </div>
+      </form>
+      <p class="help">Видео — дополнение к настоящей игре с кошкой, а не её замена. Просмотр добровольный, под присмотром.</p>
+    </aside>
+    <section class="workspace" aria-label="Студия Cat TV">
+      <nav class="studio-tabs" aria-label="Режим студии">
+        <button id="tab-video" type="button" class="studio-tab active" aria-controls="video-workspace" aria-pressed="true">Видео</button>
+        <button id="tab-publication" type="button" class="studio-tab" aria-controls="publication-workspace" aria-pressed="false">Публикация</button>
+      </nav>
+      <div id="video-workspace">
+      <header class="workspace-head">
+        <div>
+          <p class="kicker">РАБОЧИЙ КАДР</p>
+          <h2 id="workspace-title">Предпросмотр сцены</h2>
+        </div>
+        <div class="state-badge" id="state">Загрузка</div>
+      </header>
+      <div class="player" id="player">
+        <div id="empty" class="empty">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="11" width="40" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m20 18 12 7-12 7Z" fill="currentColor"/></svg>
+          <p id="empty-text">Загружаем доступные сцены…</p>
+        </div>
+        <img id="frame-image" alt="Кадр из выбранной сцены" hidden>
+        <video id="video" controls playsinline preload="metadata" hidden></video>
+      </div>
+      <div class="caption-row">
+        <p id="caption">Настройки выбранной сцены</p>
+        <p class="muted" id="resolution-caption">1280 × 720 · 60 FPS</p>
+      </div>
+      <div class="frame-tools">
+        <div class="time-input"><label for="frame-time">Кадр на секунде</label><input id="frame-time" type="number" value="9" min="0" step="0.1"></div>
+        <button class="secondary" id="frame" type="button">Показать кадр</button>
+        <a id="download-frame" class="text-link" hidden download="preview.png">Скачать PNG</a>
+      </div>
+      <div class="notice error" id="error" role="alert" hidden></div>
+      <div class="job" id="job" hidden aria-live="polite">
+        <div class="job-top"><div><p class="kicker">ГЕНЕРАЦИЯ</p><h3 id="job-title">Подготовка…</h3></div><span id="job-percent">0%</span></div>
+        <progress id="job-progress" value="0" max="100" aria-label="Прогресс генерации"></progress>
+        <div class="job-bottom"><span id="job-message">Ожидание</span><span id="job-eta"></span></div>
+        <p class="compute-summary" id="job-compute" hidden></p>
+        <p class="compute-notes" id="job-compute-notes" hidden></p>
+      </div>
+      <section class="deliverables" id="deliverables" hidden aria-label="Готовые файлы">
+        <div class="deliverable-image" id="thumb-wrap" hidden><img alt="Обложка ролика" id="thumbnail"></div>
+        <div class="deliverable-info">
+          <p class="kicker">ГОТОВЫЙ РЕЗУЛЬТАТ</p>
+          <h3 id="result-title">Видео готово</h3>
+          <p id="result-meta"></p>
+          <p class="compute-summary" id="result-compute" hidden></p>
+          <p class="compute-notes" id="result-compute-notes" hidden></p>
+          <div class="links"><a id="download-video" class="primary link-button" download="video.mp4">Скачать MP4</a><a id="download-thumb" class="secondary link-button" download="thumbnail.jpg" hidden>Обложка</a><a id="download-manifest" class="text-link" download="manifest.json">Параметры</a></div>
+          <div class="publication-result" id="video-publication-links" hidden>
+            <button id="open-publication" type="button" class="secondary small">Пакет публикации</button>
+            <a id="result-publication-json" class="text-link" download="publication.json">JSON</a>
+          </div>
+          <p class="publication-warning" id="result-publication-error" hidden></p>
+          <small>Также сохранено в папку output проекта.</small>
+        </div>
+      </section>
+      <section class="hint"><span class="rule-mark"></span><div><strong>Сначала короткий тест</strong><p>Проверьте движение и контраст на предпросмотре, затем запускайте полную генерацию.</p><p class="desktop-welfare">Видео дополняет настоящую игру с кошкой. Просмотр добровольный, под присмотром.</p></div></section>
+      </div>
+      <div id="publication-workspace" class="publication-workspace" hidden>
+        <header class="publication-head">
+          <div><p class="kicker">ПАКЕТ ДЛЯ YOUTUBE</p><h2>Обложка и публикация</h2><p class="publication-intro">@CatTVOnTheWall <span>·</span> #CatTVWall <span>·</span> #CatTVOnTheWall</p></div>
+          <span class="publication-label">1280 × 720 JPG</span>
+        </header>
+        <div class="publication-notice" id="pub-notice" role="status">Текст и обложка формируются из настроек видео.</div>
+          <div class="publication-error" id="pub-error" role="alert" hidden></div>
+        <div class="publication-grid">
+          <section class="publication-card cover-editor">
+            <div class="publication-card-title"><h3>Редактор обложки</h3><button id="reset-cover-text" type="button" class="subtle-action">Автотекст</button></div>
+            <label for="cover-title">Большой заголовок</label>
+            <textarea id="cover-title" maxlength="120" rows="2" placeholder="Авто: название и добыча"></textarea>
+            <label for="cover-subtitle">Подзаголовок</label>
+            <input id="cover-subtitle" type="text" maxlength="160" placeholder="Можно оставить пустым" autocomplete="off">
+            <div class="double-row publication-row">
+              <div><label for="episode">Номер выпуска</label><input id="episode" type="number" min="1" max="999999" step="1" value="1"></div>
+              <div><label for="publication-language">Язык текста</label><select id="publication-language"><option value="en" selected>English</option><option value="uk">Українська</option><option value="ru">Русский</option></select></div>
+            </div>
+            <div class="control-title"><label id="cover-prey-label">Добыча на обложке</label><button id="cover-prey-all" type="button" class="subtle-action">Все из видео</button></div>
+            <div id="cover-prey-list" class="prey-list cover-prey-list" role="group" aria-labelledby="cover-prey-label"></div>
+            <label for="cover-palette">Цветовой акцент</label>
+            <div class="accent-row">
+              <select id="cover-palette"><option value="cyan" selected>Циан</option><option value="blue">Синий</option><option value="lime">Лайм</option><option value="custom">Свой цвет</option></select>
+              <span class="accent-swatch cyan" id="cover-swatch" aria-hidden="true"></span>
+              <input id="cover-accent" type="color" value="#22D3EE" aria-label="Свой акцентный цвет" hidden>
+            </div>
+          </section>
+          <section class="publication-card cover-preview-card">
+            <div class="publication-card-title"><h3>Предпросмотр обложки</h3><span class="pub-preview-status" id="cover-status">Не создана</span></div>
+            <div id="cover-preview" class="cover-preview">
+              <div id="cover-empty"><strong>CAT TV ON THE WALL</strong><span>Здесь появится готовая обложка</span></div>
+              <img id="cover-image" alt="Обложка выпуска CatTVOnTheWall" hidden>
+            </div>
+            <div class="cover-buttons">
+              <button id="refresh-cover" type="button" class="publication-primary">Обновить обложку</button>
+              <a id="download-cover" class="secondary link-button" download="thumbnail.jpg" hidden>Скачать JPG</a>
+            </div>
+            <p class="publication-small">Обложка сохраняется вместе с полным роликом. Предпросмотр можно обновлять без повторного рендера.</p>
+          </section>
+        </div>
+        <section class="publication-card metadata-card">
+          <div class="metadata-heading">
+            <div><h3>Текст для YouTube</h3><p class="muted">Предложения учитывают видео, язык и номер выпуска. Ручные правки сохраняются; метка канала и атрибуция добавляются при копировании и сохранении.</p></div>
+            <div class="metadata-actions"><button type="button" class="publication-primary" id="refresh-publication">Обновить предложения</button><button type="button" class="secondary" id="reset-publication-text">Сбросить правки</button></div>
+          </div>
+          <div class="metadata-field">
+            <div class="metadata-label"><label for="publication-title">Название</label><span class="metadata-counter" id="publication-title-count">0/100</span><button type="button" class="text-link copy-button" data-copy="publication-title">Копировать</button></div>
+            <input id="publication-title" type="text" maxlength="100" placeholder="Обновите предложения" autocomplete="off">
+          </div>
+          <div class="metadata-field">
+            <div class="metadata-label"><label for="publication-description">Описание</label><span class="metadata-counter" id="publication-description-count">0/5000</span><button type="button" class="text-link copy-button" data-copy="publication-description">Копировать</button></div>
+            <textarea id="publication-description" rows="8" maxlength="5000" placeholder="Обновите предложения"></textarea>
+          </div>
+          <div class="metadata-field">
+            <div class="metadata-label"><label for="publication-tags">Теги (отдельное поле YouTube)</label><span class="metadata-counter" id="publication-tags-count">0/500</span><button type="button" class="text-link copy-button" data-copy="publication-tags">Копировать</button></div>
+            <textarea id="publication-tags" rows="3" maxlength="500" placeholder="Теги через запятую для поля «Теги» в YouTube Studio"></textarea>
+          </div>
+        </section>
+        <section class="publication-card pack-card">
+          <div class="publication-card-title"><h3>Готовый пакет</h3><span class="muted" id="pack-status">Создаётся вместе с полным видео</span></div>
+          <p id="pack-hint" class="muted">MP4, обложка JPG, название, описание, теги и JSON сохраняются в одной папке.</p>
+          <div id="pack-files" class="links" hidden>
+            <a id="pack-thumbnail" class="secondary link-button" download="thumbnail.jpg">JPG</a>
+            <a id="pack-title" class="secondary link-button" download="title.txt">Название</a>
+            <a id="pack-description" class="secondary link-button" download="description.txt">Описание</a>
+            <a id="pack-tags" class="secondary link-button" download="tags.txt">Теги</a>
+            <a id="pack-json" class="secondary link-button" download="publication.json">JSON</a>
+          </div>
+          <button id="save-publication" type="button" class="publication-primary" hidden>Обновить пакет готового видео</button>
+
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

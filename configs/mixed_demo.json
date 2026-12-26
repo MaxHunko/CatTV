@@ -1,0 +1,22 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "duration_seconds": 18.0,
+  "size_fraction": 0.16,
+  "prey_count": 3,
+  "sound_volume": 0.3,
+  "speed": 1.0,
+  "density": 1.0,
+  "seed": 77,
+  "contrast": "natural",
+  "activity": "lively",
+  "sound_enabled": true,
+  "prey_ids": [
+    "black_rat",
+    "honey_bee",
+    "pigeon"
+  ],
+  "prey_id": "black_rat",
+  "scene_id": "ground_grey"
+}

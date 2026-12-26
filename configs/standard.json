@@ -1,0 +1,21 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 60,
+  "duration_seconds": 1200,
+  "seed": 42817,
+  "scene_id": "wooden_planks",
+  "size_fraction": 0.16,
+  "prey_count": 2,
+  "activity": "balanced",
+  "speed": 1.0,
+  "density": 1.0,
+  "contrast": "natural",
+  "sound_enabled": true,
+  "sound_volume": 0.3,
+  "prey_mode": "mixed",
+  "species_interval_seconds": 180,
+  "intro_seconds": 1,
+  "outro_seconds": 7,
+  "compute_backend": "auto"
+}

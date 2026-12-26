@@ -1,0 +1,14 @@
+# 10 — Local YouTube publishing pack
+
+CatTVOnTheWall creates a thumbnail with the approved avatar, cyan/cobalt/lime palette, a rounded Cyrillic-capable Nunito font, actual selected licensed scene texture and rendered prey sprites. A cover is an editorial montage made from the actual assets, not a fake photograph or an exact frame of the video. The default title uses only the selected species in their configured order, e.g. `Rat, Bee & Pigeon Cat TV | CatTVWall #001` (episode configurable). The description uses a natural opening based on species and scene, cat supervision guidance, necessary attribution, then the channel URL and a small relevant hashtag set. Production details (length, FPS, target count, pace, mode, intro/outro and sound) are kept in the local JSON, not the public description.
+
+- `build_publication(root, settings, options=None)`: returns suggested/editable metadata and thumbnail fields. Settings are the same canonical engine settings used for render.
+- `render_thumbnail(root, settings, options=None)`: deterministic RGB Pillow image (1280×720); no video render is needed.
+- `write_publication(root, settings, options, output_dir)`: saves thumbnail.jpg (strictly <2 MB), publication.json, title.txt, description.txt, tags.txt, credits.txt. Output directory is local, typically the already-rendered job directory; edits replace these named publication files intentionally. No automatic YouTube upload.
+- Options: language (en/uk/ru), episode_number (1–999999), thumbnail_title, thumbnail_subtitle (empty allowed), cover_prey_ids (subset of selected video prey; at most 3 shown), palette/accent_preset (cyan/lime/blue), background_color/text_color/accent_color (#RRGGBB), title, description, tags. Alias: episode, thumbnail_kicker, prey_ids.
+- Metadata caps: title 100 characters incl marker, description 5000 UTF-8 bytes incl mandatory attribution/hashtags, tags 500 characters counting separators and quotes for multiword tags. Suggested search terms are descriptive; no ranking or indexing guarantees.
+- Actual audio selection and asset credits are taken from current asset metadata and the licensed audio manifest. The public description retains mandatory attribution for CC BY assets, including original author, source, license and adaptation notice. Optional CC0/public-domain scene/audio credits remain in `credits.txt` and `publication.json`. Search tags remain a separately copyable field, not a keyword dump in the description. Manual text edits and custom hashtags are preserved when refreshing metadata.
+- Use the thumbnail for YouTube packaging only. The actual video retains the quiet natural scene with no promotional overlay. Supervise cats and never imply screen viewing replaces real enrichment.
+
+Official platform specs: https://developers.google.com/youtube/v3/docs/videos#snippet ; https://support.google.com/youtube/answer/72431
+

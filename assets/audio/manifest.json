@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "recorded": true,
+  "processing": "Selected real field recordings, decoded to mono PCM 44100 Hz. Timing, fades, low-level gain and stereo panning only. No generated animal voices or pitch shifting. v0.2.2: separate coos and quieter footsteps, infrequent short rat squeaks, greatly reduced bee level. Inactive prior recordings retained but not used.",
+  "sources": [
+    {
+      "id": "rat_scuttle",
+      "prey_id": "black_rat",
+      "slot": "move",
+      "file": "wav/rat_scuttle.wav",
+      "source_file": "source/rat_scuttle.mp3",
+      "title": "Rats Gnawing, Scratching, Squeaking and Scuttling",
+      "author": "iainmccurdy",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://freesound.org/people/iainmccurdy/sounds/640245/",
+      "download_url": "https://cdn.freesound.org/previews/640/640245_3655844-hq.mp3",
+      "ranges": [
+        [
+          0.14,
+          0.95
+        ],
+        [
+          2.92,
+          3.92
+        ],
+        [
+          4.23,
+          5.37
+        ],
+        [
+          6.15,
+          6.95
+        ],
+        [
+          7.75,
+          8.9
+        ]
+      ],
+      "note": "Public HQ preview; low-level broadband movement regions selected; no use of later sustained tonal squeaks. Not labeled as individually isolated footsteps.",
+      "source_sha256": "0f2a3f412cc0405efb9d6cfc7511ac3e9cf7ee207f5d582d6c94da31a35ec23b",
+      "wav_sha256": "907d6ed9677877bd4188c6771e70d5b93d471432c28109a23f67b15300d7b5a6",
+      "duration_seconds": 15.645079365079365,
+      "enabled": false
+    },
+    {
+      "id": "rat_nibble",
+      "prey_id": "black_rat",
+      "slot": "idle",
+      "file": "wav/rat_nibble.wav",
+      "source_file": "source/rat_nibble.mp3",
+      "title": "Rat Nibbling_1-2.aif",
+      "author": "lucaslara",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/lucaslara/sounds/154477/",
+      "download_url": "https://cdn.freesound.org/previews/154/154477_2592491-hq.mp3",
+      "ranges": [
+        [
+          0.2,
+          2.4
+        ],
+        [
+          2.5,
+          5.8
+        ]
+      ],
+      "note": "Public HQ preview, genuine recorded eating and breathing; gentle occasional idle texture only.",
+      "source_sha256": "7321201d1db3e7b56b41f0981ee66c147a130ebbf60a97c50a3b45088d476d81",
+      "wav_sha256": "ad8db1f350689bc3cf78f6030eb72f54e0fbc1220b4ef9e0f47de65d2fee7b5d",
+      "duration_seconds": 6.214557823129252,
+      "enabled": false
+    },
+    {
+      "id": "rat_nibble_long",
+      "prey_id": "black_rat",
+      "slot": "idle",
+      "file": "wav/rat_nibble_long.wav",
+      "source_file": "source/rat_nibble_long.wav",
+      "title": "Rat nibbling",
+      "author": "Joseph SARDIN",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://bigsoundbank.com/rat-nibbling-s0185.html",
+      "download_url": "https://bigsoundbank.com/UPLOAD/bwf-en/0185.wav",
+      "ranges": [
+        [
+          3,
+          10
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          23,
+          31
+        ]
+      ],
+      "note": "Original recording of a pet rat eating cereal; used gently and occasionally when stationary, not as footsteps.",
+      "source_sha256": "11714725dc5fa45bbad3eeffc03c205d40cc183b756e1c7d8898cf47edbf441a",
+      "wav_sha256": "157f800c8c3c1180d144ac2b384274faee3eea8a243321aee5f7699ab1b8b0c3",
+      "duration_seconds": 34.93492063492064,
+      "enabled": false
+    },
+    {
+      "id": "pigeon_coo_walk",
+      "prey_id": "pigeon",
+      "slot": "coo",
+      "file": "wav/pigeon_coo_walk.wav",
+      "source_file": "source/pigeon_coo_walk.mp3",
+      "title": "pigeon walking and cooing.wav",
+      "author": "5ro4 / Alva Majo (pigeon Bell)",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/5ro4/sounds/701282/",
+      "download_url": "https://cdn.freesound.org/previews/701/701282_1629501-hq.mp3",
+      "ranges": [
+        [
+          0.3,
+          5.9
+        ],
+        [
+          6.5,
+          12
+        ],
+        [
+          13,
+          19.8
+        ],
+        [
+          20,
+          23.7
+        ],
+        [
+          26,
+          35.5
+        ]
+      ],
+      "note": "Public HQ preview of real male pigeon walking and cooing; occasional calls, not repeated rapidly.",
+      "source_sha256": "419bad5bb0498eeeeea740fd1095a6620d483d2c3d1983347e4877048f189820",
+      "wav_sha256": "48c6bc30741b6d676d47fdebb43f60b66697fc2d96c902c183bbc8ade35fc5ba",
+      "duration_seconds": 37.240702947845804,
+      "enabled": false
+    },
+    {
+      "id": "honeybee_crepine",
+      "prey_id": "honey_bee",
+      "slot": "buzz",
+      "file": "wav/honeybee_crepine.wav",
+      "source_file": "source/honeybee_crepine.mp3",
+      "title": "Bee recorded individually | Crepine",
+      "author": "Félix Blume",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/people/felix.blume/sounds/569181/",
+      "download_url": "https://cdn.freesound.org/previews/569/569181_1661766-hq.mp3",
+      "ranges": [
+        [
+          5.9,
+          11.8
+        ],
+        [
+          13.6,
+          16.2
+        ],
+        [
+          17.2,
+          19.8
+        ],
+        [
+          39.9,
+          45.8
+        ],
+        [
+          46.0,
+          49.7
+        ],
+        [
+          53.8,
+          57.6
+        ]
+      ],
+      "note": "Public HQ preview of a single freely flying and foraging bee, Essaim project 2021. Selection, fade and stereo localization; no pitch synthesis.",
+      "source_sha256": "2544381672c4c0d16d0c9d46e431100404e3c81b8021c3aab463f146a0b3ee10",
+      "wav_sha256": "512193b67f02d188959b869c9fb9ba359dc3ee012d55e4fd922399fdc841de08",
+      "duration_seconds": 66.16095238095238
+    },
+    {
+      "id": "bee_yosemite",
+      "prey_id": "honey_bee",
+      "slot": "buzz",
+      "file": "wav/bee_yosemite.wav",
+      "source_file": "source/bee_yosemite.mp3",
+      "title": "Bee, Yosemite National Park",
+      "author": "U.S. National Park Service",
+      "license": "Public domain (U.S. government work)",
+      "license_url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "source_url": "https://www.nps.gov/subjects/sound/sounds-bee.htm",
+      "download_url": "https://www.nps.gov/nps-audiovideo/legacy/mp3/nri/avElement/nri-BeeYOSE.mp3",
+      "ranges": [
+        [
+          0.15,
+          2.65
+        ]
+      ],
+      "note": "Authentic brief insect buzz; optional variation.",
+      "source_sha256": "7d3df8c563645cb602002d17bf01246b6ff1152a058617bc6f90e38a88dcbc98",
+      "wav_sha256": "2643dd7cfc41052afc092bf26ca1411f5e1b02c863a79645582dbaa250929319",
+      "duration_seconds": 2.84734693877551
+    },
+    {
+      "id": "rat_pet_squeak",
+      "prey_id": "black_rat",
+      "slot": "squeak",
+      "file": "wav/rat_pet_squeak.wav",
+      "source_file": "source/rat_pet_squeak.mp3",
+      "title": "ratSqueak.wav",
+      "author": "Zabuhailo",
+      "source_url": "https://freesound.org/people/Zabuhailo/sounds/143125/",
+      "download_url": "https://cdn.freesound.org/previews/143/143125_2580450-hq.mp3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ranges": [
+        [
+          0.56,
+          0.76
+        ],
+        [
+          6.35,
+          6.58
+        ],
+        [
+          6.85,
+          7.13
+        ],
+        [
+          7.35,
+          7.62
+        ],
+        [
+          8.44,
+          8.74
+        ],
+        [
+          9.25,
+          9.57
+        ]
+      ],
+      "duration_seconds": 10.56,
+      "source_sha256": "2f6d2447616474a89617db231600ed1d3947da499cde8a2304ba127667491937",
+      "wav_sha256": "c0f52cd8a951be9ac622627e61ee5000105661fe11ef82c207b82bad6c1a343c",
+      "enabled": true,
+      "note": "Actual pet rat recording; short audible squeak excerpts. Behavioral context unknown; gentle rare use, not a claim of positive calls. Public HQ preview, decoded to mono PCM."
+    },
+    {
+      "id": "pigeon_coo_clean",
+      "prey_id": "pigeon",
+      "slot": "coo",
+      "file": "wav/pigeon_coo_clean.wav",
+      "source_file": "source/pigeon_coo_clean.mp3",
+      "title": "Pigeons & Doves - Homing Pigeon Cooing",
+      "author": "TheKingOfGeeks360",
+      "source_url": "https://freesound.org/people/TheKingOfGeeks360/sounds/808001/",
+      "download_url": "https://cdn.freesound.org/previews/808/808001_15895934-hq.mp3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ranges": [
+        [
+          0.12,
+          1.15
+        ],
+        [
+          1.6,
+          2.74
+        ],
+        [
+          3.73,
+          4.46
+        ]
+      ],
+      "duration_seconds": 4.529002267573696,
+      "source_sha256": "0e7837c7c9cead75b55ed4c03f7780f1c83d5c0c2cf7467fa85742cb7a451d8a",
+      "wav_sha256": "28652dcfc24b639bf8333301d7e30b3661a8015df2912341b6bc90414ab63a29",
+      "enabled": true,
+      "note": "Separate actual homing pigeon coos; selected complete low-frequency calls. Public HQ preview, decoded to mono PCM."
+    },
+    {
+      "id": "pigeon_steps",
+      "prey_id": "pigeon",
+      "slot": "steps",
+      "file": "wav/pigeon_steps.wav",
+      "source_file": "source/pigeon_steps.mp3",
+      "title": "pigeon footsteps on parquet floor.wav",
+      "author": "5ro4 / Alva Majo",
+      "source_url": "https://freesound.org/people/5ro4/sounds/611105/",
+      "download_url": "https://cdn.freesound.org/previews/611/611105_1629501-hq.mp3",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "ranges": [
+        [
+          0.05,
+          1.3
+        ],
+        [
+          1.4,
+          2.5
+        ],
+        [
+          2.65,
+          4.2
+        ],
+        [
+          4.4,
+          5.7
+        ],
+        [
+          5.75,
+          7.1
+        ]
+      ],
+      "duration_seconds": 7.221814058956916,
+      "source_sha256": "6a7e00a366396aea76e82be4ce3d8a271ae6760fdd0073ebb0fb99f2ff0367ea",
+      "wav_sha256": "cc7eeb5768969e9eb9e589422fcb3beab93059fb1a2f378f2ae14183ff8777fb",
+      "enabled": true,
+      "note": "Real pigeon footsteps on parquet; quieter than coos; only while moving. Public HQ preview, decoded to mono PCM."
+    }
+  ]
+}

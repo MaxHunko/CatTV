@@ -1,0 +1,41 @@
+# Contract example only; actual asset IDs to be registered after review.
+schema_version: 1
+job:
+  name: field_mouse_first_pilot
+  seed: 42817
+  duration_seconds: 180
+  preview_seconds: 20
+video:
+  width: 1920
+  height: 1080
+  fps: 60
+  color_profile: rec709_sdr
+  quality: high
+  segment_seconds: 120
+scene:
+  id: meadow_edge_v001
+  contrast_mode: natural
+  camera: locked
+  allow_scene_transitions: false
+prey:
+  - id: field_mouse_v001
+    weight: 1
+    max_visible: 1
+    body_width_fraction: 0.08
+    walk_speed_width_per_second: [0.035, 0.09]
+    run_speed_width_per_second: [0.10, 0.25]
+    sniff_seconds: [0.6, 2.0]
+    walk_seconds: [1.0, 4.0]
+    pause_seconds: [0.4, 2.5]
+    scurry_seconds: [0.35, 1.6]
+    rest_seconds: [2.0, 8.0]
+    profile: natural_mouse
+audio:
+  enabled: false
+thumbnail:
+  series: FIELD MICE
+  brand: cat_field_lab
+  export: [1920, 1080]
+qa:
+  require_license_approval: true
+  require_visual_review: true

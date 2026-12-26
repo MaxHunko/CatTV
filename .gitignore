@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+output/
+*.part
+.pytest_cache/
+# Local backups and archives
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.bak
+# Local editor settings and credentials
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/

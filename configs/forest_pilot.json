@@ -1,0 +1,20 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration_seconds": 20,
+  "seed": 8314,
+  "prey_id": "black_rat",
+  "scene_id": "forest_floor",
+  "size_fraction": 0.16,
+  "speed": 1.0,
+  "density": 1.3,
+  "contrast": "natural",
+  "prey_ids": [
+    "black_rat"
+  ],
+  "prey_count": 2,
+  "activity": "balanced",
+  "sound_enabled": false,
+  "sound_volume": 0.3
+}
